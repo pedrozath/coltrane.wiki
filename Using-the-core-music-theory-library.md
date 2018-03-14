@@ -121,7 +121,7 @@ Math operations:
 #=> 'C2'
 ```
 
-### PitchClass
+### PitchClasses
 
 Pitch classes are all the classes of pitches that are in a whole number of
 octaves apart.
@@ -246,4 +246,61 @@ Note['B'].as('C').name
 ```ruby
 Note['A'].as('F').name
 #=> "F####"
+```
+
+### Intervals
+
+Intervals are basically the distance between 2 frequencies. They're measured in a logarithmic way (cents) and they don't have too much information beyond that.
+
+### IntervalClasses
+
+In the same sense that Pitch Classes are a class(group, category, not Ruby Class) of all pitches across octaves, IntervalClasses are categories of intervals. In the system, they're pretty much what we'd call **Major Third**, **Perfect Fifth** and so on.
+
+#### Building
+
+Many many ways of retrieving them. Bear with me:
+
+```ruby
+interval = Note['D'] - Note['C']
+#=> #<Coltrane::IntervalClass:0x00007ff57a373d28 @cents=200>
+
+interval.name
+#=> "M2"
+```
+
+```ruby
+IntervalClass.major_second
+#=> #<Coltrane::IntervalClass:0x00007ff57a9c59b0 @cents=200>
+```
+
+```ruby 
+IntervalClass['Perfect Unison']
+#<Coltrane::IntervalClass:0x00007ff57a9a6a60 @cents=0>
+```
+
+```ruby 
+IntervalClass['A4'] # A4 stands for Augmented Fourth
+#<Coltrane::IntervalClass:0x00007ff57b9b0bb8 @cents=600>
+```
+
+Because the word `IntervalClass` is really counter-intuitive, these builder methods `#major_third` are also mapped to Interval. I may probably go to hell because of that but it reads better and they will return a Interval anyway, since IntervalClass inherits from Interval:
+
+```
+Interval.major_second
+```
+
+
+#### Methods and operations
+
+You sum them against notes:
+
+```ruby
+(Note['C'] + Interval.major_second).name
+#=> "D"
+```
+
+You can invert them:
+```ruby
+(-Interval.minor_third).full_name
+#=> Major Sixth
 ```
