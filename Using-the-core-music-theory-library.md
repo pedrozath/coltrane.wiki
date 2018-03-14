@@ -336,4 +336,4 @@ IntervalSequence.new(intervals: [0, 2, 4, 5, 7, 9, 11]).distances
 [2, 2, 1, 2, 2, 2, 1]
 ```
 
-** To be continued **
+*To be continued*
