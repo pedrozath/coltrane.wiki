@@ -328,12 +328,42 @@ This is a very important class, since it is the core functionality of many impor
 
 If you're familiar with the Major Scale, you know by heart the following sequence: `W W H W W W H`, W meaning Whole Tone and H meaning half tone. In `Coltrane`, we call these distances.
 
-
 That's how the above example works:
 
 ```ruby
 IntervalSequence.new(intervals: [0, 2, 4, 5, 7, 9, 11]).distances
 [2, 2, 1, 2, 2, 2, 1]
+```
+
+###### Obtaining interval info
+
+Suppose you want to know what kind of third an interval sequence has:
+
+```ruby
+interval.third
+#=> "Major Third"
+```
+
+Let's say you wanna know the sixth:
+```ruby
+interval.sixth
+#=> "Augmented Sixth"
+```
+
+What if you only want it to return it if its major or minor, no augmented or diminished!
+```ruby
+interval.sixth!
+#=> nil
+```
+
+You can also ask in a boolean way:
+```ruby
+interval.has_major_third?
+```
+
+You can also ask in a boolean way:
+```ruby
+interval.has_perfect_fifth?
 ```
 
 *To be continued*
