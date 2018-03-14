@@ -1,1 +1,2 @@
-Welcome to the coltrane wiki!
+## Getting started
+[[Using the core music theory library]]
