@@ -1,6 +1,6 @@
 # Core music theory library
 
-This document won't cover all methods, classes and details. This is more like a tour to give you an idea of what the library is capable of. To have a better vision, I invite you to check the `/specs` folder of the library.
+This document won't cover all methods, classes and details. This is more like a tour to give you an idea of what the library is capable of. To have a deeper view, I invite you to read the specs in the `/specs` folder of the library and to play with the lib yourself via `bin/console`.
 
 ## Setup
 
@@ -22,7 +22,7 @@ The default tuning of the whole system is 440hz for A4. If you need to change, j
 
 ### Frequency
 
-The whole system is organized around frequencies. Frequency operations involve some logarithmic calculation so this class provides you handy methods:
+The whole system is organized around frequencies. They can be both created by `[]` or `.new()` methods. Frequency operations involve some logarithmic calculation so this class provides you handy methods:
 
 #### Octaves
 
@@ -41,10 +41,209 @@ Frequency[880].octave_down
 #=> 440hz
 ```
 
-#### Intervals
+#### Math operations
 
-Divisions between frequencies return the interval between both in `cents`. 100 cents are equivalent to 1 semitone and 2 to one tone.
+You can sum, subtract and compare frequencies:
 
 ```ruby
-Frequency[440] / Frequency[880]
+Frequency.new(200) + Frequency.new(120.3333)
+#=> #<Coltrane::Frequency:0x00007fb3d42c0878 @frequency=320.3333>
+```
+
+```ruby
+Frequency.new(200) - Frequency.new(120.3333)
+#=> #<Coltrane::Frequency:0x00007fb3d5962fb8 @frequency=79.6667>
+```
+
+```ruby
+Frequency[300] == Frequency[300]
+#=> true
+```
+
+```ruby
+Frequency[400] > Frequency[300]
+#=> true
+```
+
+Divisions between frequencies return the interval between both in `cents`. 100 cents are equivalent to 1 semitone and 2 to one tone:
+
+```ruby
+Frequency[880] / Frequency[440]
+#=> #<Coltrane::Interval:0x00007fb3d4291b90 @cents=1200>
+```
+
+### Pitch
+
+While Frequency is a random frequency that may have any kind of sound, pitches are sounds that are "in tune". They have frequency information that will always represent a note and an octave, such as `E4` or `A7`.
+
+#### Building pitches
+
+Via `#new`:
+```ruby
+  Pitch.new('C3')
+  Pitch.new(note: 'C',  octave: 3)
+  Pitch.new(frequency: 15.434)
+
+  # Via MIDI number
+  Pitch.new(12).name
+```
+
+Or via `[]`:
+```ruby
+  Pitch['C3']
+
+  # Via MIDI number
+  Pitch[39]
+```
+
+#### Methods and operations
+
+Obtaining Scientific Pitch Notation from MIDI number:
+```ruby
+Pitch[12].name
+#=> "C0"
+```
+
+Frequency information:
+```ruby
+Pitch['A4'].frequency
+#=> #<Coltrane::Frequency:0x00007fb3d3975548 @frequency=440.0>
+```
+
+Math operations:
+```ruby
+(Pitch['C3'] + 12).name
+#=> 'C4'
+```
+
+```ruby
+(Pitch['C3'] - 12).name
+#=> 'C2'
+```
+
+### PitchClass
+
+Pitch classes are all the classes of pitches that are in a whole number of
+octaves apart.
+
+**BEWARE** `class` part of the word here is not in the sense of Ruby or computer science at all. This is a technical name created by the music experts, totally outside of the software development world.
+    
+For example, C1, C2, C3, C4 are pitches from the C pitch class.
+
+Why to not just call it Note instead? Because notes are technically something really different from most people think. You learn why on the next topic.
+
+#### Building PitchClasses
+
+You can get one by frequency:
+```
+PitchClass.new(frequency: 261.63).notation
+#=> "C"
+```
+
+Or by the note name:
+```
+PitchClass.new('A').notation
+PitchClass['A'].notation
+```
+
+#### Methods and operations
+
+You can obtain the interval by subtraction:
+
+```ruby
+(PitchClass['G'] - PitchClass['A']).full_names
+#=> ["Minor Seventh", "Augmented Sixth", "Minor Fourteenth", "Augmented Thirteenth"]
+```
+
+Sum
+```ruby
+(PitchClass['C'] + 2).name
+=> "D"
+```
+
+```ruby
+# Against frequencies, the result will round up to closest PitchClass
+(PitchClass['C'] + Frequency[220]).name
+=> "A#"
+```
+
+#### Fundamental Frequencies
+
+As PitchClasses will comprise a whole array of frequencies, they have what we call a `fundamental frequency`, which is the Frequency at 0 octave:
+
+```ruby
+PitchClass['A'].fundamental_frequency.octave_up(4)
+#=> #<Coltrane::Frequency:0x00007ff57ca6c768 @frequency=440.0>
+```
+
+### Note
+
+A Note is a very abstract concept. You can think Notes as being the different ways of representing PitchClasses. Take `D#` and `Eb` for example, they're different Notes with the same PitchClass (D#), in a equal-tempered scale (if you don't know what that means, don't worry. If you ever used something different than that in your life, you'd probably know).
+
+I.e, notes have sharps (#) and flats (b). In `Coltrane`, they can have as much as they want. Inside the system, because of lacking a better name, we call them alterations. So for example, `C#` has an alteration of +1. `Db` has an alteration of -1. The idea of alteration is altering its name but preserving the PitchClass (like `C#` vs `Db`)
+
+```ruby
+Note['C#'].alter(-1).name
+#=> "Db"
+```
+
+You can try to change the note's alteration, but that may not always succeed, because of the pure logic of it. For example: `C#` can never have its alteration to 0. That means you can never express it without using a sharp or a flat.
+
+```ruby
+# Following example is impossible
+
+Note['C#'].alter(0).name
+#=> "C#" 
+```
+
+```ruby
+# But this one is perfectly possible
+
+Note['B#'].alter(0).name
+#=> "B#" 
+```
+
+Notes class inherit from PitchClass, so everything from PitchClass mostly applies to Notes.
+
+### Building notes
+
+```ruby
+Note['C#']
+Note['C##']
+Note['Cbb']
+```
+
+#### Enharmony
+
+Because we most of the time want `C#` to be treated equally as `Db`, this is baked in the system:
+
+```ruby
+Note['B#'] == Note['C']
+#=> true
+```
+
+If for some reason you really want to stress the difference, compare them by name:
+
+```ruby
+Note['B#'].name == Note['C'].name
+#=> false
+```
+
+#### Altering notes to their enharmonic pairs
+
+`#alter`:
+```ruby
+Note['D#'].alter(-1).name
+#=> "Eb"
+```
+
+`#as`
+```ruby
+Note['B'].as('C').name
+#=> "Cb"
+```
+
+```ruby
+Note['A'].as('F').name
+#=> "F####"
 ```
