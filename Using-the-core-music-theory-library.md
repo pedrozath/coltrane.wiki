@@ -200,7 +200,7 @@ Note['C#'].alter(0).name
 # But this one is perfectly possible
 
 Note['B#'].alter(0).name
-#=> "B#" 
+#=> "C" 
 ```
 
 Notes class inherit from PitchClass, so everything from PitchClass mostly applies to Notes.
