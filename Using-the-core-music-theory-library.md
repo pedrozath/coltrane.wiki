@@ -6,7 +6,7 @@ This document won't cover all methods, classes and details. This is more like a 
 
 Add `gem 'coltrane'` to your `Gemfile` or do your thing to have this gem available. I'm sure you will know how to do it. Then you'll be able to:
 
-```
+```ruby
 require 'coltrane'
 ```
 
@@ -26,17 +26,17 @@ The whole system is organized around frequencies. Frequency operations involve s
 
 #### Octaves
 
-```
+```ruby
 Frequency[440].octave(1)
 #=> 880hz
 ```
 
-```
+```ruby
 Frequency[440].octave_up
 #=> 880hz
 ```
 
-```
+```ruby
 Frequency[880].octave_down
 #=> 440hz
 ```
@@ -45,8 +45,6 @@ Frequency[880].octave_down
 
 Divisions between frequencies return the interval between both in `cents`. 100 cents are equivalent to 1 semitone and 2 to one tone.
 
-```
+```ruby
 Frequency[440] / Frequency[880]
 ```
-
-#### 
