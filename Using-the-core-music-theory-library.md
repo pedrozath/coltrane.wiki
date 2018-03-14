@@ -304,3 +304,36 @@ You can invert them:
 (-Interval.minor_third).full_name
 #=> Major Sixth
 ```
+
+### IntervalSequences
+
+IntervalSequences are a way of expressing a sequence of intervals (duh). They're needed mostly for Chords and Scales.
+
+#### Building
+
+You can build using notes. Notice it will only retrieve the interval information from the notes and discard them completely after.
+
+```ruby
+IntervalSequence.new(notes: %w[D F C A])
+```
+```ruby
+IntervalSequence.new(intervals: [0, 3, 5, 7, 10])
+```
+
+#### Methods and operations
+
+This is a very important class, since it is the core functionality of many important aspects of the library such as scale building/finding, chord building/finding. Thereby, it's packed with a lot of functionalities to help accomplish these tasks.
+
+`#distances`
+
+If you're familiar with the Major Scale, you know by heart the following sequence: `W W H W W W H`, W meaning Whole Tone and H meaning half tone. In `Coltrane`, we call these distances.
+
+
+That's how the above example works:
+
+```ruby
+IntervalSequence.new(intervals: [0, 2, 4, 5, 7, 9, 11]).distances
+[2, 2, 1, 2, 2, 2, 1]
+```
+
+** To be continued **
