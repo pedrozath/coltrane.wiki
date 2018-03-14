@@ -322,7 +322,7 @@ IntervalSequence.new(intervals: [0, 3, 5, 7, 10])
 
 #### Methods and operations
 
-This is a very important class, since it is the core functionality of many important aspects of the library such as scale building/finding, chord building/finding. Thereby, it's packed with a lot of functionalities to help accomplish these tasks.
+This is a very important class, since it is the core functionality of many important aspects of the library such as scale building/finding, chord building/finding. Thereby, it's packed with a lot of functionalities to aid on these tasks.
 
 `#distances`
 
