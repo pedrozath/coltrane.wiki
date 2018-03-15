@@ -135,13 +135,13 @@ Why to not just call it Note instead? Because notes are technically something re
 ### Building PitchClasses
 
 You can get one by frequency:
-```
+```ruby
 PitchClass.new(frequency: 261.63).notation
 #=> "C"
 ```
 
 Or by the note name:
-```
+```ruby
 PitchClass.new('A').notation
 PitchClass['A'].notation
 ```
