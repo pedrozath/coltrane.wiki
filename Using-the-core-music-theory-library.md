@@ -142,8 +142,8 @@ PitchClass.new(frequency: 261.63).notation
 
 Or by the note name:
 ```ruby
-PitchClass.new('A').notation
-PitchClass['A'].notation
+PitchClass.new('A')
+PitchClass['A']
 ```
 
 ### Methods and operations
