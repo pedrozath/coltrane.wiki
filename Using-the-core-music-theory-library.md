@@ -41,7 +41,7 @@ Frequency[880].octave_down
 #=> 440hz
 ```
 
-#### Math operations
+### Math operations
 
 You can sum, subtract and compare frequencies:
 
