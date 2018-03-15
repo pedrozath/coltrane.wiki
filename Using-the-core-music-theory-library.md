@@ -340,19 +340,19 @@ IntervalSequence.new(intervals: [0, 2, 4, 5, 7, 9, 11]).distances
 Suppose you want to know what kind of third an interval sequence has:
 
 ```ruby
-interval.third
+interval_sequence.third
 #=> "Major Third"
 ```
 
 Let's say you wanna know the sixth:
 ```ruby
-interval.sixth
+interval_sequence.sixth
 #=> "Augmented Sixth"
 ```
 
-What if you only want it to return it if its major or minor, no augmented or diminished!
+What if you only want it to return it if its major, minor or perfect, not considering augmented or diminished
 ```ruby
-interval.sixth!
+interval_sequence.sixth!
 #=> nil
 ```
 
@@ -361,7 +361,6 @@ You can also ask in a boolean way:
 interval.has_major_third?
 ```
 
-You can also ask in a boolean way:
 ```ruby
 interval.has_perfect_fifth?
 ```
