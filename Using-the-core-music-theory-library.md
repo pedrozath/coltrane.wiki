@@ -358,11 +358,11 @@ interval_sequence.sixth!
 
 You can also ask in a boolean way:
 ```ruby
-interval.has_major_third?
+interval_sequence.has_major_third?
 ```
 
 ```ruby
-interval.has_perfect_fifth?
+interval_sequence.has_perfect_fifth?
 ```
 
 *To be continued*
