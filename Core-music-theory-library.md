@@ -615,7 +615,7 @@ and of course, `#notes` will give you the notes.
 
 ## Roman Chords
 
-Roman Chords are basically a way of describing chords relative to their key using roman numeral notation. In the key of C, for example, C7 chord may be describe as I7, Dm as ii, G7 as V7, etc. The reason they were added to the library was to unleash the power of Progressions.
+Roman Chords are basically a way of describing chords relative to their key using roman numeral notation. In the key of C, for example, C7 chord may be describe as I7, Dm as ii, G7 as V7, etc. The reason they were added to the library was to unleash the power of Progressions. Check more details on this [wikipedia article](http://www.wikiwand.com/en/Roman_numeral_analysis).
 
 ### Building Roman Chords
 ```ruby
@@ -634,6 +634,30 @@ As they are mostly used within Progressions, lets skip this section
 
 ## Progressions
 
-Progressions are way of visualizing harmony in music by using Roman Chords. That way, we can recognize the same patterns across many different songs, such as the most over-used progression in the world `I-V-vi-IV`, that can be found anywhere, from Lady Gaga's Pokerface to Red Hot Chilli Pepper's Otherside ([video explaining](https://www.youtube.com/watch?v=oOlDewpCfZQ))
+Progressions are way of visualizing harmony in music by using Roman Chords. That way, we can recognize the same patterns across many different songs, such as the most over-used progression in the world `I-V-vi-IV`, that can be found anywhere, from Lady Gaga's Pokerface to Red Hot Chilli Pepper's Otherside ([video explaining](https://www.youtube.com/watch?v=oOlDewpCfZQ)).
 
-*To be continued*
+### Building Progressions
+
+The most straightforward way to create progressions is by using Progression Notation. Basically, Roman Chords
+
+```ruby
+progression = Progression.new('I-IV-vi-V', key: 'A')
+progression.chords.map(&:name)
+#=> ["AM", "DM", "F#m", "EM"]
+```
+
+```ruby
+Progression.new('IM7-IV7-vi-Vdim7', key: 'B').chords.map(&:name)
+#=> ["BM7", "E7", "G#m", "F#dim7"]
+```
+
+### Methods
+
+You can find progressions by providing some chords. It will scan keys (scales) and return how that sequence of chords could be described on that scale, sorted by notes that are outside of the scale.
+
+```ruby
+Progression.find('AM', 'DM', 'F#m', 'EM)
+#=> big list of progressions sorted by notes out of key
+```
+
+Other methods are: `#notes`, `#chords`, `#notes_out`
