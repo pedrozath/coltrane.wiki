@@ -9,6 +9,7 @@ This document won't cover all methods, classes and details. This is more like a 
 * [Pitches](#pitches)
 * [Pitch-Classes](#pitch-classes)
 * [Notes](#notes)
+* [NoteSets](#notesets)
 * [Intervals](#intervals)
 * [Intervals-Classes](#intervals-classes)
 * [Interval Sequences](#Interval-sequences)
@@ -262,6 +263,91 @@ Note['A'].as('F').name
 #=> "F####"
 ```
 
+### Other methods and operations
+
+Note inherit from PitchClass, so you can expect that all methods from the last
+work just fine, such as: `:+`, `:-`, `#frequency`, etc.
+
+`#pretty_name`
+
+```ruby
+Note['C#'].pretty_name
+=> "C♯"
+```
+
+And a lot of accident asking methods, such as: `#accident?`, `#sharp?`, `#flat?`, `#double_sharp?`, `#double_flat?`
+
+## NoteSets
+
+NoteSet is simply a group of notes. They provide a confortable way of working
+with these. Basically every method in `Coltrane` that outputs a set of notes
+should output a `NoteSet` (if you find something that doesn't, please open an
+issue).
+
+### Building NoteSets
+
+```ruby
+NoteSet[*%w[C# G# A B Bb]]
+```
+
+If you're not familiar with that syntax, this is essentially the same as:
+
+```ruby
+NoteSet['C#', 'G#, 'A', 'Bb']
+```
+
+A very important thing: `NoteSet` cannot contain more than 1 note for each 
+`PitchClass`. That means the following code:
+
+```ruby
+NoteSet['C#', 'Db']
+```
+
+Will actually return the same as:
+
+```ruby
+NoteSet['C#']
+```
+
+That way, we guarantee, on Chord Building for example, that things run smooth.
+Repeated pitch classes have no advantages for the library and just add complexity.
+
+### Methods and Operations
+
+`#names` basically return an array of strings
+
+```ruby
+NoteSet['C#', 'G#, 'A', 'Bb'].names
+=> ["C#", "G#", "A", "Bb"]
+
+```
+
+`#pretty_names` 
+
+```ruby
+NoteSet['C#', 'G#, 'A', 'Bb'].names
+#=> ["C♯", "G♯", "A", "B♭"]
+
+```
+
+You can intersect NoteSets:
+
+```ruby
+intersection = NoteSet['C#', 'D', 'G', 'G#'] & NoteSet['Db', 'F', 'A', 'G#']
+intersection.names
+#=> ["C#", "G#"]
+```
+
+Notice it intersected 'C#' against 'Db', since both are enharmonic (same PitchClass).
+
+That feature allows you cross notes from chords or scales:
+
+```ruby
+common_notes = Scale.major('C').notes & Chord.new(name: 'C#6/9').notes
+common_notes.names
+#=> ["F"]
+```
+
 ## Intervals
 
 Intervals are basically the distance between 2 frequencies. They're measured in a logarithmic way (cents) and they don't have too much information beyond that.
@@ -302,7 +388,6 @@ Because the word `IntervalClass` is really counter-intuitive, these builder meth
 ```
 Interval.major_second
 ```
-
 
 ### Methods and operations
 
