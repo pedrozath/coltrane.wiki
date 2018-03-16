@@ -3,9 +3,8 @@
 This document won't cover all methods, classes and details. This is more like a tour to give you an idea of what the library is capable of. To have a deeper view, I invite you to read the specs in the `/specs` folder of the library and to play with the lib yourself via `bin/console`.
 
 ## Table of Contents
-[Setup](#Setup)
-
-[Scale](#Scale)
+* [Setup](#setup)
+* [Scale](#scale)
 
 ## Setup
 
