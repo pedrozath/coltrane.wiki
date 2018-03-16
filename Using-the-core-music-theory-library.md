@@ -4,6 +4,7 @@ This document won't cover all methods, classes and details. This is more like a 
 
 ## Table of Contents
 [Setup](#Setup)
+[Scale](#Scale)
 
 ## Setup
 
