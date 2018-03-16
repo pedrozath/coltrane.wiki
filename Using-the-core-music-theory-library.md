@@ -293,7 +293,7 @@ NoteSet[*%w[C# G# A B Bb]]
 If you're not familiar with that syntax, this is essentially the same as:
 
 ```ruby
-NoteSet['C#', 'G#, 'A', 'Bb']
+NoteSet['C#', 'G#', 'A', 'Bb']
 ```
 
 A very important thing: `NoteSet` cannot contain more than 1 note for each 
@@ -317,7 +317,7 @@ Repeated pitch classes have no advantages for the library and just add complexit
 `#names` basically return an array of strings
 
 ```ruby
-NoteSet['C#', 'G#, 'A', 'Bb'].names
+NoteSet['C#', 'G#', 'A', 'Bb'].names
 => ["C#", "G#", "A", "Bb"]
 
 ```
@@ -325,7 +325,7 @@ NoteSet['C#', 'G#, 'A', 'Bb'].names
 `#pretty_names` 
 
 ```ruby
-NoteSet['C#', 'G#, 'A', 'Bb'].names
+NoteSet['C#', 'G#', 'A', 'Bb'].names
 #=> ["C♯", "G♯", "A", "B♭"]
 
 ```
