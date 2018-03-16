@@ -382,7 +382,7 @@ A ChordQuality is an IntervalSequence that has a special sequence of intervals, 
 
 That's where things start to get interesting. So, Chord essentially has 2 attributes: a Note (root note) and a ChordQuality. 
 
-## Building
+### Building
 It can be built in many different ways:
 
 ```ruby
