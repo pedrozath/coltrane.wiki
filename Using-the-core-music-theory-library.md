@@ -2,15 +2,12 @@
 
 This document won't cover all methods, classes and details. This is more like a tour to give you an idea of what the library is capable of. To have a deeper view, I invite you to read the specs in the `/specs` folder of the library and to play with the lib yourself via `bin/console`.
 
-Table of Contents
-=====================================================
+## Table of Contents
+[Setup](#Setup)
 
-* [Setup](#Setup)
-* [Scale](#Scale)
+[Scale](#Scale)
 
-Setup
-=====================================================
-
+## Setup
 
 Add `gem 'coltrane'` to your `Gemfile` or do your thing to have this gem available. I'm sure you will know how to do it. Then you'll be able to:
 
@@ -22,25 +19,17 @@ Now you have the core music theory available. The Command Line Interface, Synth,
 
 You can import those using `require 'coltrane_instruments'`, `require coltrane_synth`, etc.
 
-Tuning
-=====================================================
-
+## Tuning
 
 The default tuning of the whole system is 440hz for A4. If you need to change, just do `Coltrane.tuning = 430`, for example.
 
-Main classes and some example code
-=====================================================
+## Main classes and some example code
 
-
-Frequency
-=====================================================
-
+## Frequency
 
 The whole system is organized around frequencies. They can be both created by `[]` or `.new()` methods. Frequency operations involve some logarithmic calculation so this class provides you handy methods:
 
-#Octaves
-=====================================================
-
+### Octaves
 
 ```ruby
 Frequency[440].octave(1)
@@ -57,9 +46,7 @@ Frequency[880].octave_down
 #=> 440hz
 ```
 
-#Math operations
-=====================================================
-
+### Math operations
 
 You can sum, subtract and compare frequencies:
 
@@ -90,15 +77,11 @@ Frequency[880] / Frequency[440]
 #=> #<Coltrane::Interval:0x00007fb3d4291b90 @cents=1200>
 ```
 
-Pitch
-=====================================================
-
+## Pitch
 
 While Frequency is a random frequency that may have any kind of sound, pitches are sounds that are "in tune". They have frequency information that will always represent a note and an octave, such as `E4` or `A7`.
 
-#Building pitches
-=====================================================
-
+### Building pitches
 
 Via `#new`:
 ```ruby
@@ -118,9 +101,7 @@ Or via `[]`:
   Pitch[39]
 ```
 
-#Methods and operations
-=====================================================
-
+### Methods and operations
 
 Obtaining Scientific Pitch Notation from MIDI number:
 ```ruby
@@ -145,9 +126,7 @@ Math operations:
 #=> 'C2'
 ```
 
-PitchClasses
-=====================================================
-
+## PitchClasses
 
 Pitch classes are all the classes of pitches that are in a whole number of
 octaves apart.
@@ -158,9 +137,7 @@ For example, C1, C2, C3, C4 are pitches from the C pitch class.
 
 Why to not just call it Note instead? Because notes are technically something really different from most people think. You learn why on the next topic.
 
-#Building PitchClasses
-=====================================================
-
+### Building PitchClasses
 
 You can get one by frequency:
 ```ruby
@@ -174,9 +151,7 @@ PitchClass.new('A')
 PitchClass['A']
 ```
 
-#Methods and operations
-=====================================================
-
+### Methods and operations
 
 You can obtain the interval by subtraction:
 
@@ -197,9 +172,7 @@ Sum
 => "A#"
 ```
 
-#Fundamental Frequencies
-=====================================================
-
+### Fundamental Frequencies
 
 As PitchClasses will comprise a whole array of frequencies, they have what we call a `fundamental frequency`, which is the Frequency at 0 octave:
 
@@ -208,9 +181,7 @@ PitchClass['A'].fundamental_frequency.octave_up(4)
 #=> #<Coltrane::Frequency:0x00007ff57ca6c768 @frequency=440.0>
 ```
 
-Note
-=====================================================
-
+## Note
 
 A Note is a very abstract concept. You can think Notes as being the different ways of representing PitchClasses. Take `D#` and `Eb` for example, they're different Notes with the same PitchClass (D#), in a equal-tempered scale (if you don't know what that means, don't worry. If you ever used something different than that in your life, you'd probably know).
 
@@ -239,9 +210,7 @@ Note['B#'].alter(0).name
 
 Notes class inherit from PitchClass, so everything from PitchClass mostly applies to Notes.
 
-#Building notes
-=====================================================
-
+### Building notes
 
 ```ruby
 Note['C#']
@@ -249,9 +218,7 @@ Note['C##']
 Note['Cbb']
 ```
 
-#Enharmony
-=====================================================
-
+### Enharmony
 
 Because we most of the time want `C#` to be treated equally as `Db`, this is baked in the system:
 
@@ -267,9 +234,7 @@ Note['B#'].name == Note['C'].name
 #=> false
 ```
 
-#Altering notes to their enharmonic pairs
-=====================================================
-
+### Altering notes to their enharmonic pairs
 
 `#alter`:
 ```ruby
@@ -288,21 +253,15 @@ Note['A'].as('F').name
 #=> "F####"
 ```
 
-Intervals
-=====================================================
-
+## Intervals
 
 Intervals are basically the distance between 2 frequencies. They're measured in a logarithmic way (cents) and they don't have too much information beyond that.
 
-IntervalClasses
-=====================================================
-
+## IntervalClasses
 
 In the same sense that Pitch Classes are a class(group, category, not Ruby Class) of all pitches across octaves, IntervalClasses are categories of intervals. In the system, they're pretty much what we'd call **Major Third**, **Perfect Fifth** and so on.
 
-#Building
-=====================================================
-
+### Building
 
 Many many ways of retrieving them. Bear with me:
 
@@ -336,9 +295,7 @@ Interval.major_second
 ```
 
 
-#Methods and operations
-=====================================================
-
+### Methods and operations
 
 You sum them against notes:
 
@@ -353,15 +310,11 @@ You can invert them:
 #=> Major Sixth
 ```
 
-IntervalSequences
-=====================================================
-
+## IntervalSequences
 
 IntervalSequences are a way of expressing a sequence of intervals (duh). They're needed mostly for Chords and Scales.
 
-#Building
-=====================================================
-
+### Building
 
 You can build using notes. Notice it will only retrieve the interval information from the notes and discard them completely after.
 
@@ -372,9 +325,7 @@ IntervalSequence.new(notes: %w[D F C A])
 IntervalSequence.new(intervals: [0, 3, 5, 7, 10])
 ```
 
-#Methods and operations
-=====================================================
-
+### Methods and operations
 
 This is a very important class, since it is the core functionality of many important aspects of the library such as scale building/finding, chord building/finding. Thereby, it's packed with a lot of functionalities to aid on these tasks.
 
@@ -397,9 +348,7 @@ IntervalSequence.new(distances: [2, 2, 1, 2, 2, 2, 1]).distances
 
 But in that case, you'd probably prefer to just use `Scale.major` 😘
 
-#Obtaining interval info
-=====================================================
-
+### Obtaining interval info
 Suppose you want to know what kind of third an interval sequence has:
 
 ```ruby
@@ -430,21 +379,15 @@ interval_sequence.has('Perfect Fifth')
 
 And several other methods that we will explore on its children: `ChordQuality` and `Scale`
 
-ChordQuality
-=====================================================
-
+## ChordQuality
 
 A ChordQuality is an IntervalSequence that has a special sequence of intervals, which makes possible to name it. The system has actually a tree of chords and uses that to define its name. ChordQualities are mostly used by the Chord class.
 
-Chord
-=====================================================
-
+## Chord
 
 That's where things start to get interesting. So, Chord essentially has 2 attributes: a Note (root note) and a ChordQuality. 
 
-#Building
-=====================================================
-
+### Building
 It can be built in many different ways:
 
 ```ruby
@@ -463,9 +406,7 @@ Chord.new(root_note: Note['C'],
 #=> ["C", "D#", "G", "A#"]
 ```
 
-#Methods and operations
-=====================================================
-
+### Methods and operations
 
 Chords can return their notes (as NoteSet, always), as you saw below.
 
@@ -482,14 +423,10 @@ You can add notes to it:
 #=> "DM6"
 ```
 
-Scales
-=====================================================
-
+## Scales
 
 Scales are a cyclic sequence of notes. They're actually composed by an IntervalSequence and a starting note (tone). They may also have a name.
 
-#Building scales
-=====================================================
-
+### Building scales
 
 *To be continued*
