@@ -661,3 +661,22 @@ Progression.find('AM', 'DM', 'F#m', 'EM)
 ```
 
 Other methods are: `#notes`, `#chords`, `#notes_out`
+
+### Notable progressions
+
+This a module that extends Progression. It allows to create well known progressions very easily:
+
+```ruby
+Progression.jazz('D').chords.map(&:name)
+=> ["Em7", "A7", "D7"]
+```
+
+```ruby
+Progression.pop('F#').chords.map(&:name)
+=> ["F#M", "C#M", "D#m", "BM"]
+```
+
+```ruby
+Progression.blues('G#').chords.map(&:name)
+=> ["G#M7", "C#7", "G#7", "D#7", "C#7", "G#7"]
+```
