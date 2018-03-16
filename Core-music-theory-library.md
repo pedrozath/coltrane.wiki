@@ -7,6 +7,7 @@ This document won't cover all methods, classes and details. This is more like a 
 * [Tuning](#tuning)
 * [Frequencies](#frequencies)
 * [Pitches](#pitches)
+* [Voicings](#voicings)
 * [Pitch-Classes](#pitch-classes)
 * [Notes](#notes)
 * [NoteSets](#notesets)
@@ -135,6 +136,31 @@ Math operations:
 ```ruby
 (Pitch['C3'] - 12).name
 #=> 'C2'
+```
+
+## Voicings
+
+Voicings are groups of pitches. Don't confuse with Chords. They are more like an actual concrete implementation of music, since pitches have octave information while Note or PitchClasses don't. They were built mainly to aid synthesizer libraries. 
+
+In the future, this class will actually be able to aid on creating pleasant chord voicings, by understanding the minimum distance frequencies should be apart, taking into account the generally known thumb rule that lower pitches need more space to sound good than higher ones. 
+
+### Building
+
+```ruby
+Voicing['C3', 'A8', 'G4']
+```
+
+### Methods and operations
+
+The only really useful method for now is `#frequencies`
+
+```ruby
+Voicing['C3', 'A8', 'G4'].frequencies
+=> [
+ #<Coltrane::Frequency:0x00007fcf2c8f5478 @frequency=130.8127826502993>,
+ #<Coltrane::Frequency:0x00007fcf2c8f5338 @frequency=7040.0>,
+ #<Coltrane::Frequency:0x00007fcf2c8f51f8 @frequency=391.99543598174927>
+]
 ```
 
 ## Pitch-Classes
