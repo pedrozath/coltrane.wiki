@@ -523,4 +523,84 @@ Scales are a cyclic sequence of notes. They're actually composed by an IntervalS
 
 ### Building scales
 
+You may provide distances and a tone:
+```ruby
+Scale.new(2, 2, 1, 2, 2, 2, 1, tone: 'D')
+```
+
+You may simply provide notes:
+```ruby
+Scale.new(notes: %w[C D E F G A B])
+```
+
+#### Classic Scales extension
+
+Since there many known scales and modes, a module called Classic Scales extends Scale with some scale building and finding functionality. This module has some classic scales built-in:
+```ruby
+    SCALES = {
+      'Pentatonic Major' => [2, 2, 3, 2, 3],
+      'Blues Major'      => [2, 1, 1, 3, 2, 3],
+      'Harmonic Minor'   => [2, 1, 2, 2, 1, 3, 1],
+      'Hungarian Minor'  => [2, 1, 2, 1, 1, 3, 1],
+      'Pentatonic Minor' => [3, 2, 2, 3, 2],
+      'Blues Minor'      => [3, 2, 1, 1, 3, 2],
+      'Whole Tone'       => [2, 2, 2, 2, 2, 2],
+      'Flamenco'         => [1, 3, 1, 2, 1, 2, 2],
+      'Chromatic'        => [1] * 12
+    }.freeze
+```
+
+Those basically the distances and they will allow you to build scales by doing:
+```ruby
+Scale.pentatonic_major('C')
+```
+
+```ruby
+Scale.blues_minor('D')
+```
+
+#### Diatonic Scale
+
+Since Diatonic Scale is a very special scale on the Western Music and that it needs notes to be outputted in a certain way (alteration), they are treated as a special case of `Scale`. To create it:
+
+```ruby
+Scale.major('C')
+```
+
+```ruby
+Scale.minor('F')
+```
+
+They have a special method such as `#relative` that will return the relative major/minor. 
+
+### Scale finding
+
+`#having_notes`
+
+```ruby
+Scale.having_notes NoteSet['C', 'E', 'G']
+#=> huge list of scales indexed by tone and scale name
+```
+
+```ruby
+Scale.having_chords('CM7', 'Dm7')
+#=> huge list of scales indexed by tone and scale name
+```
+
+### Finally, scale methods!
+
+Since now you know all the ways you can get yourself a scale, here's what you can do with them:
+
+`#triads`, `#sevenths`, `tertians(size)`
+These will return the chords of the scale following the formula of choosing a degree and skipping the next.
+
+`#chords(size)`
+Return all known chords of that scale having the given size
+
+`#sharps`, `#flats`, `#accidentals`, you understand what they do.
+
+`#degree`, `#[]`, that will return you a note of a certain degree of the scale
+
+and of course, `#notes` will give you the notes.
+
 *To be continued*
