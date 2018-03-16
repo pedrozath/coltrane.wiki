@@ -16,7 +16,8 @@ This document won't cover all methods, classes and details. This is more like a 
 * [Chord Qualities](#chord-qualities)
 * [Chords](#chords)
 * [Scales](#scales)
-
+* [Roman Chords](#roman-chords)
+* [Progressions](#progressions)
 ## Setup
 
 Add `gem 'coltrane'` to your `Gemfile` or do your thing to have this gem available. I'm sure you will know how to do it. Then you'll be able to:
@@ -517,6 +518,15 @@ You can add notes to it:
 #=> "DM6"
 ```
 
+### Chord substitutions
+
+This is like an experimental feature. Chord substitutions are a very common technique since Jazz Bebop area. For now, the only substitution available is `#tritone_substitution`
+
+```ruby
+Chord.new(name: 'Cm7').tritone_substitution.name
+#=> "F#m7"
+```
+
 ## Scales
 
 Scales are a cyclic sequence of notes. They're actually composed by an IntervalSequence and a starting note (tone). They may also have a name.
@@ -602,5 +612,28 @@ Return all known chords of that scale having the given size
 `#degree`, `#[]`, that will return you a note of a certain degree of the scale
 
 and of course, `#notes` will give you the notes.
+
+## Roman Chords
+
+Roman Chords are basically a way of describing chords relative to their key using roman numeral notation. In the key of C, for example, C7 chord may be describe as I7, Dm as ii, G7 as V7, etc. The reason they were added to the library was to unleash the power of Progressions.
+
+### Building Roman Chords
+```ruby
+RomanChord.new('I', key: 'C').chord.name
+#=> "CM"
+```
+
+```ruby
+RomanChord.new(chord: 'CM', key: 'C').notation
+#=> "I"
+```
+
+### Methods
+
+As they are mostly used within Progressions, lets skip this section
+
+## Progressions
+
+Progressions are way of visualizing harmony in music by using Roman Chords. That way, we can recognize the same patterns across many different songs, such as the most over-used progression in the world `I-V-vi-IV`, that can be found anywhere, from Lady Gaga's Pokerface to Red Hot Chilli Pepper's Otherside (https://www.youtube.com/watch?v=oOlDewpCfZQ)
 
 *To be continued*
