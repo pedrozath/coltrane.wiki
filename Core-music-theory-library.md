@@ -634,6 +634,6 @@ As they are mostly used within Progressions, lets skip this section
 
 ## Progressions
 
-Progressions are way of visualizing harmony in music by using Roman Chords. That way, we can recognize the same patterns across many different songs, such as the most over-used progression in the world `I-V-vi-IV`, that can be found anywhere, from Lady Gaga's Pokerface to Red Hot Chilli Pepper's Otherside (https://www.youtube.com/watch?v=oOlDewpCfZQ)
+Progressions are way of visualizing harmony in music by using Roman Chords. That way, we can recognize the same patterns across many different songs, such as the most over-used progression in the world `I-V-vi-IV`, that can be found anywhere, from Lady Gaga's Pokerface to Red Hot Chilli Pepper's Otherside ([video explaining](https://www.youtube.com/watch?v=oOlDewpCfZQ))
 
 *To be continued*
