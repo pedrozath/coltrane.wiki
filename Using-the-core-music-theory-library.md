@@ -4,6 +4,16 @@ This document won't cover all methods, classes and details. This is more like a 
 
 ## Table of Contents
 * [Setup](#setup)
+* [Tuning](#tuning)
+* [Frequencies](#frequencies)
+* [Pitches](#pitches)
+* [Pitch-Classes](#pitch-classes)
+* [Notes](#notes)
+* [Intervals](#intervals)
+* [Intervals-Classes](#intervals-classes)
+* [Interval Sequences](#Interval-sequences)
+* [Chord Qualities](#chord-qualities)
+* [Chords](#chords)
 * [Scales](#scales)
 
 ## Setup
@@ -24,7 +34,7 @@ The default tuning of the whole system is 440hz for A4. If you need to change, j
 
 ## Main classes and some example code
 
-## Frequency
+## Frequencies
 
 The whole system is organized around frequencies. They can be both created by `[]` or `.new()` methods. Frequency operations involve some logarithmic calculation so this class provides you handy methods:
 
@@ -76,7 +86,7 @@ Frequency[880] / Frequency[440]
 #=> #<Coltrane::Interval:0x00007fb3d4291b90 @cents=1200>
 ```
 
-## Pitch
+## Pitches
 
 While Frequency is a random frequency that may have any kind of sound, pitches are sounds that are "in tune". They have frequency information that will always represent a note and an octave, such as `E4` or `A7`.
 
@@ -125,9 +135,9 @@ Math operations:
 #=> 'C2'
 ```
 
-## PitchClasses
+## Pitch-Classes
 
-Pitch classes are all the classes of pitches that are in a whole number of
+Pitch-classes are all the classes of pitches that are in a whole number of
 octaves apart.
 
 **BEWARE** `class` part of the word here is not in the sense of Ruby or computer science at all. This is a technical name created by the music experts, totally outside of the software development world.
@@ -180,7 +190,7 @@ PitchClass['A'].fundamental_frequency.octave_up(4)
 #=> #<Coltrane::Frequency:0x00007ff57ca6c768 @frequency=440.0>
 ```
 
-## Note
+## Notes
 
 A Note is a very abstract concept. You can think Notes as being the different ways of representing PitchClasses. Take `D#` and `Eb` for example, they're different Notes with the same PitchClass (D#), in a equal-tempered scale (if you don't know what that means, don't worry. If you ever used something different than that in your life, you'd probably know).
 
@@ -256,9 +266,9 @@ Note['A'].as('F').name
 
 Intervals are basically the distance between 2 frequencies. They're measured in a logarithmic way (cents) and they don't have too much information beyond that.
 
-## IntervalClasses
+## Interval-Classes
 
-In the same sense that Pitch Classes are a class(group, category, not Ruby Class) of all pitches across octaves, IntervalClasses are categories of intervals. In the system, they're pretty much what we'd call **Major Third**, **Perfect Fifth** and so on.
+In the same sense that Pitch Classes are a class(group, category, not Ruby Class) of all pitches across octaves, Interval-Classes are categories of intervals. In the system, they're pretty much what we'd call **Major Third**, **Perfect Fifth** and so on.
 
 ### Building
 
@@ -309,9 +319,9 @@ You can invert them:
 #=> Major Sixth
 ```
 
-## IntervalSequences
+## Interval-Sequences
 
-IntervalSequences are a way of expressing a sequence of intervals (duh). They're needed mostly for Chords and Scales.
+Interval-Sequences are a way of expressing a sequence of intervals (duh). They're needed mostly for Chords and Scales.
 
 ### Building
 
@@ -378,11 +388,11 @@ interval_sequence.has('Perfect Fifth')
 
 And several other methods that we will explore on its children: `ChordQuality` and `Scale`
 
-## ChordQuality
+## Chord-Qualities
 
-A ChordQuality is an IntervalSequence that has a special sequence of intervals, which makes possible to name it. The system has actually a tree of chords and uses that to define its name. ChordQualities are mostly used by the Chord class.
+A ChordQuality is a special case of IntervalSequence because they have a special sequence of intervals, which makes possible to name it. The system has actually a tree of chords and uses that to define its name. ChordQualities are mostly used by the Chord class.
 
-## Chord
+## Chords
 
 That's where things start to get interesting. So, Chord essentially has 2 attributes: a Note (root note) and a ChordQuality. 
 
