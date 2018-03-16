@@ -335,8 +335,15 @@ IntervalSequence.new(intervals: [0, 2, 4, 5, 7, 9, 11]).distances
 [2, 2, 1, 2, 2, 2, 1]
 ```
 
-##### Obtaining interval info
+And btw, you can also instantiate a interval sequence via distances:
 
+```ruby
+IntervalSequence.new(distances: [2, 2, 1, 2, 2, 2, 1]).distances
+```
+
+But in that case, you'd probably prefer to just use `Scale.major` 😘
+
+### Obtaining interval info
 Suppose you want to know what kind of third an interval sequence has:
 
 ```ruby
@@ -362,7 +369,58 @@ interval_sequence.has_major_third?
 ```
 
 ```ruby
-interval_sequence.has_perfect_fifth?
+interval_sequence.has('Perfect Fifth')
 ```
+
+And several other methods that we will explore on its children: `ChordQuality` and `Scale`
+
+## ChordQuality
+
+A ChordQuality is an IntervalSequence that has a special sequence of intervals, which makes possible to name it. The system has actually a tree of chords and uses that to define its name. ChordQualities are mostly used by the Chord class.
+
+## Chord
+
+That's where things start to get interesting. So, Chord essentially has 2 attributes: a Note (root note) and a ChordQuality. 
+
+## Building
+It can be built in many different ways:
+
+```ruby
+Chord.new(notes: %w[C E G]).name
+#=> CM
+```
+
+```ruby
+Chord.new(name: 'A7').notes.names
+#=> ["A", "C#", "E", "G"]
+```
+
+```ruby
+Chord.new(root_note: Note['C'],
+          quality: ChordQuality.new(name: 'm7')).notes.names
+#=> ["C", "D#", "G", "A#"]
+
+### Methods and operations
+
+Chords can return their notes (as NoteSet, always), as you saw below.
+
+Chords also can be transposed:
+
+```ruby
+(Chord.new(name: 'C6/9') + Interval.major_second).name
+#=> "D6/9"
+```
+
+You can add notes to it:
+```ruby
+(Chord.new(name: 'DM') + Note['B']).name
+#=> "DM6"
+```
+
+## Scales
+
+Scales are a cyclic sequence of notes. They're actually composed by an IntervalSequence and a starting note (tone). They may also have a name.
+
+### Building scales
 
 *To be continued*
