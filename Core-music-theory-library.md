@@ -9,9 +9,9 @@ This document won't cover all methods, classes and details. This is more like a 
 * [Pitch-Classes](#pitch-classes)
 * [Notes](#notes)
 * [NoteSets](#notesets)
-* [Intervals](#intervals)
+* [Frequency Intervals](#frequency-intervals)
 * [Intervals-Classes](#intervals-classes)
-* [Interval Sequences](#Interval-sequences)
+* [Intervals](#Intervals)
 * [Chord Qualities](#chord-qualities)
 * [Chords](#chords)
 * [Scales](#scales)
@@ -373,13 +373,17 @@ common_notes.names
 #=> ["F"]
 ```
 
-## Intervals
+## Frequency Intervals
 
-Intervals are basically the distance between 2 frequencies. They're measured in a logarithmic way (cents) and they don't have too much information beyond that.
+Frequency Intervals are basically the distance between 2 frequencies. They're measured in a logarithmic way (cents). They may be `#ascending?` or `#descending`.
 
 ## Interval-Classes
 
-In the same sense that Pitch Classes are a class(group, category, not Ruby Class) of all pitches across octaves, Interval-Classes are categories of intervals. In the system, they're pretty much what we'd call **Major Third**, **Perfect Fifth** and so on.
+A subclass of Frequency Intervals. In the same sense that Pitch Classes are a class(group, category, not Ruby Class) of all pitches across octaves, Interval-Classes are categories of intervals. In the system, they're pretty much what we'd call **Major Third**, **Perfect Fifth** and so on. They are pretty much what a Minor Third and Augmented Second have in common: both share the same logarithmic distance.
+
+## Intervals
+
+Intervals are a subclass of Interval Classes. They carry more details and are more suitable for Music Theory use.
 
 ### Building
 
@@ -394,21 +398,17 @@ interval.name
 ```
 
 ```ruby
-IntervalClass.major_second
+Interval.major_second
 #=> #<Coltrane::IntervalClass:0x00007ff57a9c59b0 @cents=200>
 ```
 
-```ruby 
-IntervalClass['Perfect Unison']
-#<Coltrane::IntervalClass:0x00007ff57a9a6a60 @cents=0>
-```
+They may be compound and altered (a name I made up for aug/dim intervals):
 
-```ruby 
-IntervalClass['A4'] # A4 stands for Augmented Fourth
-#<Coltrane::IntervalClass:0x00007ff57b9b0bb8 @cents=600>
+```ruby
+Interval.augmented_thirteenth
+Coltrane::Interval.augmented_thirteenth
+=> #<Coltrane::Interval:0x00007f958e3f79d0 @cents=1000, @compound=true, @letter_distance=6>
 ```
-
-Because the word `IntervalClass` is really counter-intuitive, these builder methods `#major_third` are also mapped to Interval. I may probably go to hell because of that but it reads better and they will return a Interval anyway, since IntervalClass inherits from Interval:
 
 ```
 Interval.major_second
