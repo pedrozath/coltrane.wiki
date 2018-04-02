@@ -25,9 +25,9 @@ Add `gem 'coltrane'` to your `Gemfile` or do your thing to have this gem availab
 require 'coltrane'
 ```
 
-Now you have the core music theory available. The Command Line Interface, Synth, Instruments library, anything else, won't be imported by default. This is by choice, to keep your application light.
+Now you have the core music theory available (`Coltrane::Theory`). The Command Line Interface, Synth, Instruments (representation), Commands, anything else, won't be imported by default. This is by choice, to keep your application light.
 
-You can import those using `require 'coltrane_instruments'`, `require coltrane_synth`, etc.
+To make it more accessible on your class you do a `include Coltrane::Theory`. That will allow you to access `Scale.major('C')` instead of `Coltrane::Theory::Scale.major('C')`.
 
 ## Tuning
 
