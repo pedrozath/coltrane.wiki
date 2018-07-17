@@ -1,4 +1,2 @@
-* [Page 1](google)
-* [Page 1](google)
-* [Page 1](google)
-* [Page 1](google)
+- [Getting started](/Home.md)
+- [Core Music Library](/Core-music-theory-library.md)
