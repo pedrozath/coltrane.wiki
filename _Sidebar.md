@@ -1,2 +1,2 @@
-- [Getting started](/Home.md)
-- [Core Music Library](/Core-music-theory-library.md)
+- [Getting started](Home.md)
+- [Core Music Library](Core-music-theory-library.md)
